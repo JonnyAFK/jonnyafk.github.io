@@ -330,6 +330,15 @@ body{background:#0a0f14;color:#eaf6f5}
 .socials a,.social-link{display:inline-flex;align-items:center;gap:6px;font-size:12px;border:1px solid #22333a;border-radius:999px;padding:4px 10px 4px 5px;background:#121c22;color:#eaf6f5;text-decoration:none}
 .socials a:hover,.social-link:hover{border-color:#14f1d9;color:#14f1d9}
 .socials a svg,.social-link svg{flex:none;display:block}
+/* Redbubble = merch: big word-art MERCH pops up behind the button on hover */
+.merch-link{position:relative;z-index:0;transition:transform .25s ease}
+.merch-link .merch-word{position:absolute;left:50%;top:50%;z-index:-1;transform:translate(-50%,-50%) scale(.4);opacity:0;pointer-events:none;white-space:nowrap;font-size:46px;font-weight:900;letter-spacing:.08em;line-height:1;color:transparent;-webkit-text-stroke:2px #14f1d9;text-shadow:0 0 22px rgba(20,241,217,.45);transition:opacity .25s ease,transform .25s ease}
+.merch-link:hover,.merch-link:focus-visible{transform:scale(1.06);border-color:#14f1d9;color:#14f1d9}
+.merch-link:hover .merch-word,.merch-link:focus-visible .merch-word{opacity:1;transform:translate(-50%,-50%) scale(1)}
+/* Touch screens have no hover: show a small MERCH tag on the button instead */
+@media (hover:none),(pointer:coarse){
+  .merch-link .merch-word{position:static;z-index:auto;transform:none;opacity:1;pointer-events:auto;font-size:10px;font-weight:800;letter-spacing:.12em;color:#14f1d9;-webkit-text-stroke:0;text-shadow:none;border:1px solid #14f1d9;border-radius:999px;padding:1px 6px}
+}
 @media (max-width:760px){
   .top-socials{padding:8px 16px 0}
   .h-two{padding:10px 16px 2px}
@@ -379,7 +388,7 @@ body{background:#0a0f14;color:#eaf6f5}
 <a class="ts-link" href="https://www.facebook.com/jonnyafk" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#1877F2"/><text x="12.5" y="17" font-size="13" font-weight="900" fill="#fff" text-anchor="middle" font-family="sans-serif">f</text></svg><span>Facebook /jonnyafk</span></a>
 <a class="ts-link" href="https://www.patreon.com/jonnyafk" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#FF424D"/><rect x="7" y="6" width="3" height="12" fill="#fff"/><circle cx="13.5" cy="9.5" r="3.5" fill="#fff"/></svg><span>Patreon /jonnyafk</span></a>
 <a class="ts-link" href="https://music.apple.com/search?term=jonnyafk" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#FA57C1"/><text x="12" y="16.5" font-size="11" font-weight="900" fill="#fff" text-anchor="middle" font-family="sans-serif">&#9834;</text></svg><span>Apple Music</span></a>
-<a class="ts-link" href="https://www.redbubble.com/people/jonnyafk/shop" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#E41321"/><text x="12" y="16.5" font-size="11" font-weight="900" fill="#fff" text-anchor="middle" font-family="sans-serif">R</text></svg><span>Redbubble</span></a>
+<a class="ts-link merch-link" href="https://www.redbubble.com/people/jonnyafk/shop" target="_blank" rel="noopener" aria-label="Redbubble — JonnyAFK merch shop"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#E41321"/><text x="12" y="16.5" font-size="11" font-weight="900" fill="#fff" text-anchor="middle" font-family="sans-serif">R</text></svg><span>Redbubble</span><span class="merch-word" aria-hidden="true">MERCH</span></a>
 <a class="ts-link" href="mailto:jonnyafk@hotmail.com" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#14f1d9"/><path d="M5 8h14v8H5z" fill="none" stroke="#06231f" stroke-width="1.7"/><path d="M5.5 8.5 L12 13 L18.5 8.5" fill="none" stroke="#06231f" stroke-width="1.7" stroke-linecap="round"/></svg><span>Email</span></a>
 </nav>
 
@@ -494,7 +503,7 @@ body{background:#0a0f14;color:#eaf6f5}
 <a class="social-link" href="https://www.facebook.com/jonnyafk" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#1877F2"/><text x="12.5" y="17" font-size="13" font-weight="900" fill="#fff" text-anchor="middle" font-family="sans-serif">f</text></svg><span>Facebook /jonnyafk</span></a>
 <a class="social-link" href="https://www.patreon.com/jonnyafk" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#FF424D"/><rect x="7" y="6" width="3" height="12" fill="#fff"/><circle cx="13.5" cy="9.5" r="3.5" fill="#fff"/></svg><span>Patreon /jonnyafk</span></a>
 <a class="social-link" href="https://music.apple.com/search?term=jonnyafk" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#FA57C1"/><text x="12" y="16.5" font-size="11" font-weight="900" fill="#fff" text-anchor="middle" font-family="sans-serif">&#9834;</text></svg><span>Apple Music</span></a>
-<a class="social-link" href="https://www.redbubble.com/people/jonnyafk/shop" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#E41321"/><text x="12" y="16.5" font-size="11" font-weight="900" fill="#fff" text-anchor="middle" font-family="sans-serif">R</text></svg><span>Redbubble</span></a>
+<a class="social-link merch-link" href="https://www.redbubble.com/people/jonnyafk/shop" target="_blank" rel="noopener" aria-label="Redbubble — JonnyAFK merch shop"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#E41321"/><text x="12" y="16.5" font-size="11" font-weight="900" fill="#fff" text-anchor="middle" font-family="sans-serif">R</text></svg><span>Redbubble</span><span class="merch-word" aria-hidden="true">MERCH</span></a>
 <a class="social-link" href="mailto:jonnyafk@hotmail.com" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#14f1d9"/><path d="M5 8h14v8H5z" fill="none" stroke="#06231f" stroke-width="1.7"/><path d="M5.5 8.5 L12 13 L18.5 8.5" fill="none" stroke="#06231f" stroke-width="1.7" stroke-linecap="round"/></svg><span>Email</span></a>
 </div>
 </div>
